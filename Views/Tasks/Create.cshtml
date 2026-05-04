@@ -1,0 +1,48 @@
+﻿@model TaskTrackerDemo.Models.TaskCreateViewModel
+
+@{
+    ViewData["Title"] = "Create Task";
+}
+
+<h1>Create Task</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="All" style="color:red;"></div>
+
+    <div>
+        <label asp-for="Title"></label><br />
+        <input asp-for="Title" />
+        <span asp-validation-for="Title" style="color:red;"></span>
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="Priority"></label><br />
+        <input asp-for="Priority" type="number" />
+        <span asp-validation-for="Priority" style="color:red;"></span>
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="DueDate"></label><br />
+        <input asp-for="DueDate" type="date" />
+        <span asp-validation-for="DueDate" style="color:red;"></span>
+    </div>
+
+    <br />
+
+    <button type="submit">Save Task</button>
+</form>
+
+<div>
+    <a asp-controller="Home" asp-action="Index">Back to Home</a>
+</div>
+
+@section Scripts {
+    @{
+        @* Client-side validation temporarily disabled for debugging demo *@
+        // await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
